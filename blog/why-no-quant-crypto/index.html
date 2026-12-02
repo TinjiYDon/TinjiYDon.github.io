@@ -1,53 +1,14 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="一个网红靠“AI 选股”收了 15 万入群费，最后判了两年半、罚金 1500 万。无牌收费荐股是非法经营；币圈相关业务活动，监管定性为非法金融活动。"><link rel="canonical" href="https://tinjiydon.github.io/blog/why-no-quant-crypto/"><meta property="og:title" content="有人问我为什么不做 AI 选股，我给他看了一个判决 · Writing"><meta property="og:description" content="一个网红靠“AI 选股”收了 15 万入群费，最后判了两年半、罚金 1500 万。无牌收费荐股是非法经营；币圈相关业务活动，监管定性为非法金融活动。"><meta property="og:type" content="website"><meta property="og:url" content="https://tinjiydon.github.io/blog/why-no-quant-crypto/"><meta name="twitter:card" content="summary"><title>有人问我为什么不做 AI 选股，我给他看了一个判决 · Writing</title><link rel="stylesheet" href="/_astro/about.HgC0ZZDa.css"></head> <body> <header class="site-header"> <div class="wrap"> <nav> <a class="brand" href="/">Tinjiy</a> <div class="links"> <a href="/"> Home </a><a href="/projects/"> Projects </a><a href="/blog/" aria-current="page"> Blog </a><a href="/tools/"> Tools </a><a href="/labs/"> Labs </a><a href="/resume/"> Resume </a><a href="/about/"> About </a> </div> </nav> </div> </header> <main class="wrap">  <article class="article"> <header class="article-hero"> <p class="mono">Writing / 心得 / 2026-11-11</p> <h1>有人问我为什么不做 AI 选股，我给他看了一个判决</h1> <p class="lede">一个网红靠“AI 选股”收了 15 万入群费，最后判了两年半、罚金 1500 万。无牌收费荐股是非法经营；币圈相关业务活动，监管定性为非法金融活动。</p> <div class="article-meta"> <div class="tags"> <span class="tag">合规</span><span class="tag">量化</span><span class="tag">思考</span> </div> <span class="mono">约 3 分钟</span> </div> </header> <div class="prose"> <div class="tldr">
-<p><strong>三句话</strong></p>
-<ul>
-<li>A 股：收费荐股要牌照，无牌就是《刑法》225 条的非法经营。</li>
-<li>币圈：虚拟货币相关业务活动，监管定性为非法金融活动。</li>
-<li>我只做公开数据研究和内容，不接账户、不带单、不承诺收益。</li>
-</ul>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="用一笔虚构交易说明两个容易藏在回测曲线里的假设。核对信号何时产生、成交何时发生，以及往返费用怎样改变结果。"><link rel="canonical" href="https://tinjiydon.github.io/blog/why-no-quant-crypto/"><meta property="og:title" content="看一条回测曲线前，先核对这笔成交 · Tinjiy"><meta property="og:description" content="用一笔虚构交易说明两个容易藏在回测曲线里的假设。核对信号何时产生、成交何时发生，以及往返费用怎样改变结果。"><meta property="og:type" content="website"><meta property="og:url" content="https://tinjiydon.github.io/blog/why-no-quant-crypto/"><meta name="twitter:card" content="summary"><title>看一条回测曲线前，先核对这笔成交 · Tinjiy</title><link rel="stylesheet" href="/_astro/about.HgC0ZZDa.css"></head> <body> <header class="site-header"> <div class="wrap"> <nav> <a class="brand" href="/">Tinjiy</a> <div class="links"> <a href="/"> 首页 </a><a href="/watch/"> 短片 </a><a href="/blog/" aria-current="page"> 笔记 </a><a href="/projects/"> 项目 </a><a href="/tools/"> 工具 </a><a href="/labs/"> 实验 </a><a href="/resume/"> 简历 </a><a href="/about/"> 关于 </a> </div> </nav> </div> </header> <main class="wrap">  <article class="article"> <header class="article-hero"> <p class="mono">心得 / 2026-11-11</p> <h1>看一条回测曲线前，先核对这笔成交</h1> <p class="lede">用一笔虚构交易说明两个容易藏在回测曲线里的假设。核对信号何时产生、成交何时发生，以及往返费用怎样改变结果。</p> <div class="article-meta"> <div class="tags"> <span class="tag">回测</span><span class="tag">数据核对</span> </div> <span class="mono">约 1 分钟</span> </div> </header> <div class="prose"> <p>收盘价为 10 元，你拿到收盘数据后才发出信号。回测却说你已经按 10 元成交。遇到这样的曲线，我会先打开订单表，找这笔交易。</p>
+<div class="tldr">
+<p>核对信号时点、成交时点和往返费用。用一笔虚构交易拆开看，就知道更换成交假设会改掉什么。</p>
 </div>
-<p>2025 年 10 月，北京朝阳法院判了一个案子。</p>
-<p>一个粉丝过百万的网红，把自己包装成“京圈富少”，收 15 万进“核心群”，在群里明确告诉群友买哪只、什么时候买。</p>
-<p>最后查出来：受害人四五百人，涉案金额超过 1000 万。</p>
-<p>判决结果：非法经营罪，有期徒刑两年六个月，罚金 1500 万。</p>
-<p>我看到这条新闻的第一反应不是“活该”，是“这不就是 AI 选股想做的事吗”。</p>
-<h2 id="a-股牌照是分界线">A 股：牌照是分界线</h2>
-<p>《证券法》第 120、160 条写得很清楚：证券投资咨询业务要依法取得许可。</p>
-<p>只有持牌证券公司、证券投资咨询机构能做。个人要取得执业资格，并加入持牌机构。</p>
-<p>没有牌照，收费荐股就是《刑法》第 225 条的非法经营。不是“擦边”，是刑事。</p>
-<p>2026 年 8 月，证监会重庆监管局通报了上面那个案子。通报里有一句话：非法荐股的花样从微信、软件、培训，升级到直播、“买酒送牛股”，现在又开始鼓吹“AI 选股”。</p>
-<p>本质都一样：无资质开展证券投资咨询。</p>
-<p>（来源：<a href="https://www.csrc.gov.cn/chongqing/c106400/c7655024/content.shtml">证监会重庆监管局</a>）</p>
-<p>那什么叫“能做”？</p>
-<p>用公开数据做因子研究、回测、写方法论，不涉及具体标的、不给买卖点、不承诺收益、不收费带单。</p>
-<p>这是研究，不是投顾。分界线不在“你有没有模型”，在“你有没有收费给出具体建议”。</p>
-<h2 id="币圈不是灰色是明确禁止">币圈：不是灰色，是明确禁止</h2>
-<p>2021 年 9 月，人民银行等十部门发过一份通知，银发〔2021〕237 号。</p>
-<p>文件里几句话，建议逐字读：</p>
-<ul>
-<li>虚拟货币不具有法偿性，不应也不能作为货币流通。</li>
-<li>法币兑换、币币兑换、作为中央对手方买卖、为交易提供信息中介和定价服务、代币发行融资、衍生品交易，都属于非法金融活动，一律禁止。</li>
-<li>境外交易所通过互联网向境内居民提供服务，同样属于非法金融活动。</li>
-<li>为这些活动提供营销宣传、支付结算、技术支持的个人，也要追责。</li>
-<li>个人参与交易有法律风险；民事行为可能无效，损失自担。</li>
-</ul>
-<p>（来源：<a href="https://www.gov.cn/zhengce/zhengceku/2021-10/08/content_5641404.htm">中国政府网</a>）</p>
-<p>平台侧也有限制；具体规则以各平台为准。所以带单、返佣、量化机器人、OTC、币圈“知识付费”，不是“灰色”，是明确禁止。</p>
-<h2 id="我选的路">我选的路</h2>
-<p>我现在做 AI 应用工程内容：RAG/Agent 的评测、成本、失败复盘。</p>
-<p>变现路径是模板、诊断、咨询。慢，但每一步站得住。</p>
-<p>如果真对量化感兴趣，我会做两件事：</p>
-<ol>
-<li>用公开数据做回测和因子研究，写成技术文章或开源项目。只讲方法和代码，不碰标的。</li>
-<li>走量化研究/数据工程的实习。用作品换机会，不卖信号。</li>
-</ol>
-<p>这两件事都不需要牌照，也不需要拿别人的钱冒险。</p>
-<p>我不劝任何人别炒股、别碰币。成年人自己承担风险。</p>
-<p>但如果你问的是“能不能把它做成副业、收费”，答案很明确：不能。</p>
-<p>不是道德问题，是法律问题。</p>
-<blockquote>
-<p>本文只做合规讨论，不构成任何投资建议。法条与案例以官方原文为准。</p>
-</blockquote> </div> <footer class="article-foot"> <a href="/blog/">← 全部文章</a> <a href="https://github.com/TinjiYDon">GitHub</a> </footer> <aside class="comments"> <p class="mono">Comments / GitHub</p> <h2>在 GitHub 上讨论</h2> <p>评论放在这篇文章对应的 GitHub Issue 里。需要 GitHub 账号；不登录也能看。</p> <a class="comment-cta" href="https://github.com/TinjiYDon/TinjiYDon.github.io/issues/2">
+<h2 id="先对时间">先对时间</h2>
+<p>假设次日开盘价是 10.30 元，之后按 10.50 元卖出。用信号产生时的 10 元模拟买入，会得到 5.00% 的毛收益。改用这个例子设定的次日开盘价，毛收益约为 1.94%。</p>
+<p>两个数字使用同一个卖价。变化只来自买入价。真实订单还会受可交易状态、流动性及订单类型影响，成交价要按相应规则建模。</p>
+<h2 id="再扣往返费用">再扣往返费用</h2>
+<p>假设买卖两边各按成交额收 0.1%，以买入总支出为分母。买入成本每单位为 10.3103 元，卖出实收 10.4895 元，净收益约为 1.74%。这些价格和费率仅为算例，不对应任何标的。</p>
+<h2 id="最后回到那张订单表">最后回到那张订单表</h2>
+<p>读完整条曲线前，先抽一笔。对照信号时间、成交时间、买卖价及费用，自己复算它对收益的贡献。能对上这一笔，再去检查同一口径有没有用到全程。</p> </div> <footer class="article-foot"> <a href="/blog/">← 全部文章</a> <a href="https://github.com/TinjiYDon">GitHub</a> </footer> <aside class="comments"> <p class="mono">Comments / GitHub</p> <h2>在 GitHub 上讨论</h2> <p>评论放在这篇文章对应的 GitHub Issue 里。需要 GitHub 账号；不登录也能看。</p> <a class="comment-cta" href="https://github.com/TinjiYDon/TinjiYDon.github.io/issues/2">
 打开讨论 #2 →
 </a> </aside> </article>  </main> <footer class="site-footer"> <div class="wrap foot-grid"> <span>© 2026 Tinjiy · Shanghai</span> <span> <a href="https://github.com/TinjiYDon">GitHub</a> ·
 <a href="https://github.com/TinjiYDon/TinjiYDon.github.io/discussions">Discussions</a> ·
